@@ -1,0 +1,15 @@
+com.apple.Safari
+com.apple.Terminal
+org.example.Terminal
+com.1password.1password
+local.whisperdesk.desktop
+com.google.Chrome
+org.mozilla.firefox
+com.apple.keychainaccess
+com.apple.systempreferences
+com.apple.screencaptureui
+com.example.wallet
+org.example.vault
+org.example.remoteDesktop
+com.example.screen-sharing
+org.example.browser

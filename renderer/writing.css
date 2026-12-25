@@ -1,0 +1,804 @@
+#writing {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  --w-space: clamp(24px, 4.6vw, 56px);
+  --w-nav: clamp(210px, 24.3vw, 278px);
+  --w-fill: color-mix(in srgb, var(--blue) 6%, var(--bg));
+}
+#writing::backdrop {
+  background: transparent;
+}
+#writing :is(button, input, textarea) {
+  font-family: inherit;
+}
+#writing button {
+  font-size: 13.5px;
+}
+#writing :focus-visible {
+  outline-offset: -2px;
+}
+.w-shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--w-nav) minmax(0, 1fr);
+}
+.w-nav {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.w-drag,
+.w-section,
+.w-apphead,
+.w-heading,
+.w-foot,
+.w-name,
+.w-confirm > div {
+  display: flex;
+  align-items: center;
+}
+.w-drag {
+  height: 62px;
+  flex: none;
+  justify-content: flex-end;
+  padding: 0 20px 0 23px;
+}
+.w-nav h2 {
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  margin: 12px 25px 30px;
+  line-height: 36px;
+}
+.w-nav nav {
+  padding: 0 15px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+#writing .w-app,
+#writing #w-add {
+  min-height: 45px;
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  padding-inline: 12px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 440;
+  margin-block: 2px;
+  color: var(--sub);
+  border-radius: 9px;
+}
+#writing .w-app[aria-current='page'] {
+  background: var(--selected);
+  color: var(--blue);
+  font-weight: 560;
+}
+.w-app img,
+.w-app .w-symbol {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+.w-symbol {
+  display: inline-grid;
+  place-items: center;
+  color: var(--sub);
+}
+.w-symbol .ico {
+  width: 73%;
+  height: 73%;
+}
+.w-app[aria-current='page'] .w-symbol {
+  color: var(--blue);
+}
+.w-app small {
+  font-size: 11px;
+  font-weight: 450;
+  color: var(--muted);
+  margin-left: auto;
+}
+.w-navlabel {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  font-size: 12px;
+  margin: 16px 12px 7px;
+  padding-top: 23px;
+}
+#writing #w-add {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+#w-add .ico {
+  width: 18px;
+  height: 18px;
+  margin-inline: 3px;
+}
+.w-spacer {
+  flex: 1;
+}
+.w-main {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+}
+.w-inner {
+  height: 100%;
+  padding: 0 var(--w-space);
+  margin: 0 auto;
+  max-width: 864px;
+  display: flex;
+  flex-direction: column;
+}
+.w-apphead {
+  flex: none;
+  gap: 10px;
+  min-height: 42px;
+  margin: clamp(35px, 7.9vh, 70px) 0 clamp(20px, 4.7vh, 45px);
+}
+.w-heading {
+  gap: 10px;
+}
+.w-heading h1 {
+  font-size: 25px;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+.w-heading img,
+.w-heading > .w-symbol {
+  width: 37px;
+  height: 37px;
+}
+.w-heading > img {
+  margin-left: -4px;
+}
+.w-inherit {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 4px 0 0 2px;
+}
+#writing .w-subtle {
+  color: var(--muted);
+  min-height: 29px;
+  font-size: 13px;
+  padding: 3px 6px;
+  gap: 6px;
+}
+#writing .w-subtle:not(:disabled):hover {
+  color: var(--blue);
+}
+.w-subtle .ico {
+  width: 14px;
+  height: 14px;
+}
+#w-exit {
+  margin-right: -5px;
+}
+#w-advanced {
+  margin-right: -6px;
+}
+#writing h3 {
+  font-size: 13px;
+  font-weight: 520;
+  line-height: 20px;
+  color: var(--muted);
+}
+.w-section,
+.w-section > h3 {
+  display: flex;
+  align-items: center;
+}
+.w-section {
+  width: 100%;
+  justify-content: space-between;
+  flex: none;
+  min-height: 30px;
+  gap: 10px;
+}
+.w-section > h3 {
+  gap: 6px;
+}
+.w-section h3 .ico {
+  width: 15px;
+  height: 15px;
+}
+.w-source {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 13px 19px 18px;
+  flex: none;
+}
+.w-source .w-section {
+  margin-bottom: 4px;
+}
+#w-example {
+  margin-right: -6px;
+}
+.w-source p,
+.w-copy {
+  display: block;
+  font-size: 15px;
+  line-height: 1.74;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-weight: 400;
+  white-space: pre-line;
+  user-select: text;
+}
+.w-source p {
+  font-size: 14.5px;
+  color: var(--sub);
+}
+.w-options {
+  margin: clamp(17px, 3.6vh, 38px) 0 10px;
+}
+#writing .w-options h3 {
+  color: var(--text);
+  font-weight: 590;
+  font-size: 16px;
+  letter-spacing: -0.018em;
+  gap: 9px;
+}
+.w-count {
+  font: 480 12px/1.4 Inter;
+  color: var(--muted);
+}
+#writing #w-draw {
+  background: var(--selected);
+  color: var(--blue);
+  font-weight: 530;
+  border-radius: 8px;
+  padding: 5px 12px;
+  min-height: 32px;
+  gap: 5px;
+}
+#writing #w-draw:hover {
+  background: color-mix(in srgb, var(--blue) 18%, var(--bg));
+}
+.w-list {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  margin-inline: -12px;
+  padding: 0 12px 10px;
+  scroll-padding-block: 4px;
+}
+#writing .w-choice {
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 0;
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+  padding: clamp(13px, 2.35vh, 22px) 19px;
+  background: transparent;
+  border-radius: 11px;
+  font-weight: 400;
+}
+#writing .w-choice + .w-choice::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50px;
+  right: 20px;
+  height: 1px;
+  background: var(--line);
+}
+#writing .w-choice:hover {
+  background: var(--panel);
+}
+#writing .w-choice[aria-checked='true'] {
+  background: var(--w-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 29%, transparent);
+}
+#writing .w-choice:is(:hover, [aria-checked='true'])::before,
+#writing .w-choice:is(:hover, [aria-checked='true']) + .w-choice::before {
+  opacity: 0;
+}
+.w-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-top: 2px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 41%, transparent);
+}
+.w-choice[aria-checked='true'] .w-dot {
+  background: var(--blue);
+  color: var(--inktext);
+  border: 0;
+}
+.w-dot .ico {
+  width: 13px;
+  height: 13px;
+}
+.w-example-txt {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+.w-name {
+  gap: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  row-gap: 3px;
+  font-size: 12.5px;
+  line-height: 20px;
+  margin-bottom: 7px;
+}
+.w-name strong {
+  font-weight: 610;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.w-name small {
+  font-size: 12px;
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 490;
+}
+.w-choice[aria-checked='true'] .w-name strong,
+.w-choice[aria-checked='true'] .w-name small {
+  color: var(--blue);
+}
+.w-choice .w-copy {
+  font-size: 14.5px;
+  line-height: 1.67;
+}
+.w-foot {
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  padding: 17px 0 22px;
+  flex: none;
+}
+#writing .w-foot button {
+  min-height: 35px;
+  gap: 7px;
+  padding: 6px 14px;
+}
+#writing button.w-light {
+  background: var(--tint);
+  color: var(--sub);
+}
+#writing button.w-light:hover {
+  color: var(--blue);
+  background: var(--selected);
+}
+#writing .w-foot .primary {
+  padding-inline: 20px;
+  font-weight: 510;
+}
+#writing .w-foot .primary:disabled {
+  opacity: 1;
+  background: var(--tint);
+  color: var(--muted);
+}
+.w-subpage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+  margin-inline: -12px;
+  padding: 0 12px 16px;
+}
+.w-subpage h2 {
+  font-size: 18px;
+  font-weight: 590;
+  letter-spacing: -0.02em;
+}
+.w-stack {
+  margin: 14px 0 19px;
+  flex: none;
+}
+.w-stack > div {
+  border-radius: 11px;
+  padding: 16px 19px 18px;
+  background: var(--panel);
+}
+.w-stack > div + div {
+  margin-top: 10px;
+  background: var(--w-fill);
+}
+#writing .w-after h3 {
+  color: var(--blue);
+}
+.w-stack .w-copy {
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.w-edit-controls {
+  padding: 0 1px;
+}
+#writing .w-edit-controls h3 {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 550;
+}
+.w-mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 21px;
+}
+#writing .w-mods button {
+  border-radius: 8px;
+  padding: 5px 12px;
+  gap: 4px;
+  min-height: 33px;
+  background: var(--tint);
+  font-size: 13px;
+  color: var(--sub);
+}
+#writing .w-mods button:hover,
+#writing .w-mods button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--blue);
+}
+.w-mods button .ico {
+  width: 14px;
+  height: 14px;
+}
+.w-extra {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+}
+.w-extra input {
+  width: 100%;
+  margin-top: 7px;
+  border-radius: 8px;
+  height: 39px;
+  font-size: 14px;
+}
+#writing .w-advanced p,
+.w-notehelp {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 7px 0;
+}
+#w-prompt {
+  margin: 11px 1px;
+  flex: 1;
+  min-height: 220px;
+  padding: 16px;
+  line-height: 1.72;
+  font-size: 14px;
+  background: var(--panel);
+  border-color: var(--line);
+  resize: none;
+}
+.w-shade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: light-dark(#0b152b38, #0008);
+}
+.w-confirm {
+  width: min(420px, 90%);
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+}
+.w-confirm h2 {
+  font-size: 18px;
+}
+.w-confirm p {
+  color: var(--sub);
+  margin-top: 10px;
+}
+.w-confirm > div {
+  margin-top: 22px;
+  gap: 9px;
+}
+#writing #w-discard {
+  color: var(--danger);
+  margin-left: -10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .w-fresh {
+    animation: w-in 0.21s ease-out;
+  }
+  @keyframes w-in {
+    from {
+      opacity: 0.2;
+      transform: translateY(-5px);
+    }
+  }
+}
+@media (max-height: 688px) {
+  .w-apphead {
+    margin: 26px 0 16px;
+  }
+  .w-source {
+    padding-block: 8px 12px;
+  }
+  .w-options {
+    margin: 13px 0 6px;
+  }
+  #writing .w-choice {
+    padding-block: 12px;
+  }
+  .w-name {
+    margin-bottom: 4px;
+  }
+  .w-foot {
+    padding: 12px 0 14px;
+  }
+  .w-nav h2 {
+    margin-block: 3px 22px;
+  }
+  .w-stack {
+    margin: 10px 0;
+  }
+  .w-stack > div {
+    padding-block: 11px;
+  }
+}
+@media (max-width: 915px) {
+  #writing {
+    --w-space: 26px;
+  }
+  .w-name {
+    gap: 8px;
+    row-gap: 2px;
+  }
+  .w-apphead {
+    gap: 5px;
+  }
+  .w-choice .w-copy,
+  .w-source p {
+    font-size: 14px;
+  }
+  #writing .w-choice {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .w-nav h2 {
+    font-size: 22px;
+  }
+  #writing .w-app {
+    gap: 7px;
+  }
+  .w-inherit {
+    font-size: 12px;
+  }
+}
+
+.w-drag,
+.w-apphead {
+  -webkit-app-region: drag;
+}
+#writing button,
+#writing input,
+#writing textarea {
+  -webkit-app-region: no-drag;
+}
+#writing .w-nav h2 {
+  white-space: nowrap;
+}
+.w-model {
+  flex: none;
+  margin: 0 23px;
+  padding: 13px 0 21px;
+  border-top: 1px solid var(--line);
+}
+#writing #w-provider {
+  min-height: 27px;
+  max-width: 100%;
+  padding: 0;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#w-provider .ico {
+  width: 14px;
+  height: 14px;
+}
+#w-provider .i-chevron-right {
+  color: var(--muted);
+}
+.w-model p,
+.w-unseen {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.w-heading {
+  min-width: 0;
+}
+.w-heading img,
+.w-heading .w-symbol {
+  flex: none;
+}
+.w-inherit {
+  flex: none;
+}
+.w-app .ellipsis {
+  min-width: 0;
+}
+.w-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  font-size: 13px;
+  color: var(--sub);
+  padding: 5px 0;
+  flex: none;
+}
+.w-message .w-error {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+  max-height: 66px;
+  overflow-y: auto;
+}
+#writing #w-stop {
+  color: var(--blue);
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 13px;
+}
+.w-note-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 7px;
+}
+.w-note-row input {
+  min-width: 0;
+  flex: 1;
+  border-radius: 8px;
+  height: 39px;
+  font-size: 14px;
+}
+.w-advanced .w-manual-result {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+#writing .w-advanced .w-manual-result {
+  color: var(--text);
+  font-size: 14px;
+  background: var(--w-fill);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+#writing #w-save {
+  max-width: 46%;
+  display: block;
+}
+#writing .w-app small {
+  flex: none;
+}
+.w-apphead button:focus-visible {
+  outline-offset: 0;
+}
+#writing .w-subpage h2,
+.w-name span,
+.w-name strong,
+.w-confirm p {
+  overflow-wrap: anywhere;
+}
+#writing .w-subpage h2 {
+  flex: 1;
+  min-width: 0;
+}
+.w-subpage > .w-section {
+  min-width: 0;
+}
+#writing .w-name > span {
+  flex: 1;
+}
+.w-name small {
+  flex: none;
+}
+#writing .w-choice .w-name small {
+  max-width: 25%;
+}
+.w-choice * {
+  pointer-events: none;
+}
+@media (max-width: 915px) {
+  #writing .w-foot button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  #writing .w-apphead button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #writing .w-nav h2 {
+    margin-inline: 23px;
+  }
+  .w-model {
+    margin-inline: 21px;
+  }
+  .w-heading h1 {
+    font-size: 22px;
+  }
+}
+@media (max-height: 620px) {
+  .w-drag {
+    height: 52px;
+  }
+  .w-model {
+    padding: 7px 0 11px;
+  }
+  .w-apphead {
+    margin: 19px 0 13px;
+  }
+  .w-navlabel {
+    margin-top: 9px;
+    padding-top: 14px;
+  }
+  .w-options {
+    margin-top: 10px;
+  }
+  .w-mods {
+    margin-bottom: 12px;
+  }
+  .w-notehelp {
+    font-size: 11.5px;
+  }
+  #writing .w-app,
+  #writing #w-add {
+    min-height: 38px;
+  }
+  #writing .w-choice {
+    padding-block: 10px;
+  }
+}
+
+#writing .w-name > span {
+  min-width: 0;
+}
+#writing #w-save {
+  min-width: 0;
+  flex-shrink: 1;
+}
+#writing .w-foot > button:not(#w-save) {
+  flex-shrink: 0;
+}
+.w-heading h1 {
+  min-width: 0;
+}
+#w-confirm {
+  min-width: 0;
+}
+.w-confirm > div {
+  flex-wrap: wrap;
+}

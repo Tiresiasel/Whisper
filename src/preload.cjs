@@ -1,0 +1,72 @@
+const { contextBridge, ipcRenderer } = require('electron');
+const methods = [
+  'state',
+  'onboarding',
+  'setupLink',
+  'settings',
+  'settingsDraft',
+  'chooseStyleApp',
+  'writingProfiles',
+  'saveWriting',
+  'generateWriting',
+  'cancelWriting',
+  'styleIcons',
+  'installedReadingApps',
+  'endReadingDiscovery',
+  'browseReadingApp',
+  'chooseReadingApp',
+  'readerIcons',
+  'historyIcons',
+  'clearReadingWords',
+  'resumeReading',
+  'keyboardSettings',
+  'styleAppNames',
+  'captureShortcut',
+  'retryFn',
+  'saveKey',
+  'saveProviderKey',
+  'dismiss',
+  'loadChatSession',
+  'signIn',
+  'cancelSignIn',
+  'disconnect',
+  'models',
+  'checkAudioModels',
+  'record',
+  'recorderLanguages',
+  'capsuleLayout',
+  'cancelledAudio',
+  'undoCancel',
+  'stop',
+  'cancel',
+  'audio',
+  'recordError',
+  'forgetFrequent',
+  'dictionaryAdd',
+  'dictionaryUpdate',
+  'dictionaryDelete',
+  'dictionaryImport',
+  'dictionaryExport',
+  'historyDelete',
+  'historyExport',
+  'historyPlayback',
+  'historyAudio',
+  'historyRetry',
+  'copy',
+  'pasteLast',
+  'learn',
+  'permission',
+  'show',
+  'folder',
+];
+const api = Object.fromEntries(
+  methods.map((name) => [name, (...args) => ipcRenderer.invoke(`app:${name}`, ...args)]),
+);
+api.pcm = (id, chunk) => ipcRenderer.send('app:pcm', id, chunk);
+api.started = (id) => ipcRenderer.send('app:started', id);
+api.onEvent = (callback) => {
+  const listener = (_event, data) => callback(data);
+  ipcRenderer.on('app:event', listener);
+  return () => ipcRenderer.removeListener('app:event', listener);
+};
+contextBridge.exposeInMainWorld('desk', api);

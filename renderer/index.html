@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:"
+    />
+    <title>Whisper</title>
+    <link rel="stylesheet" href="icons.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="library.css" />
+    <link rel="stylesheet" href="history.css" />
+    <link rel="stylesheet" href="preferences.css" />
+    <link rel="stylesheet" href="provider.css" />
+    <link rel="stylesheet" href="shell.css" />
+    <link rel="stylesheet" href="writing.css" />
+  </head>
+  <body>
+    <main id="content" tabindex="-1">
+      <section id="history">
+        <aside class="history-inbox" id="sidebar">
+          <header class="history-brand"></header>
+          <nav id="libraryNav"></nav>
+          <div id="libraryPanes">
+            <section id="historyPane" class="page"></section>
+            <section id="dictionary" class="page" inert></section>
+            <section id="home" class="page" inert></section>
+          </div>
+          <footer id="historyDock"></footer>
+        </aside>
+        <section class="history-reading">
+          <div class="history-toolbar">
+            <button id="returnToHistory" hidden></button>
+            <div id="historyTools"></div>
+            <span class="history-divider"></span>
+            <button id="historyEntryMore" class="tool" data-history="more"></button>
+          </div>
+          <div id="historyStatus"></div>
+          <section id="historyDocument"></section>
+        </section>
+      </section>
+    </main>
+    <div id="quickStatus" hidden>
+      <section class="recording-strip" id="recordingStrip" hidden>
+        <p id="phaseBadge" role="status"></p><span id="shortcutHint"></span>
+        <button id="cancelButton"></button><button id="recordButton" class="primary"></button>
+      </section>
+      <section class="quick-issue" id="quickIssue" hidden><p></p><button class="secondary"></button></section>
+      <section class="quick-result" hidden><p id="resultText" class="selectable"></p><button id="copyResult" class="soft"></button></section>
+    </div>
+    <dialog id="settings" aria-labelledby="preferencesTitle"></dialog>
+    <dialog id="writing"></dialog>
+    <dialog id="setupDialog" aria-labelledby="setupTitle"></dialog>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="menu" role="menu" popover="manual"></div>
+    <button id="selectionAction" type="button" popover="manual"></button>
+    <div id="tip" role="tooltip" popover="manual"></div>
+    <div id="toast" role="status" popover="manual" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

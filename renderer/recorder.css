@@ -1,0 +1,510 @@
+@charset "utf-8";
+:root {
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  --fg: #182239;
+  --shine: 52, 76, 120;
+  --cast: 254, 254, 255;
+  --filter: none;
+  --relief:
+    0 0.6px 1px rgba(255, 255, 255, 0.95), 0 0 4px rgba(255, 255, 255, 0.83),
+    0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #fbfcff;
+    --shine: 255, 255, 255;
+    --cast: 7, 14, 32;
+    --filter: invert(1);
+    --relief:
+      0 0.5px 1.4px rgba(5, 10, 23, 0.74), 0 0.8px 4px rgba(3, 9, 24, 0.51), 0 0 10px rgba(5, 10, 23, 0.35);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+body {
+  /* Use the same row for recording, release and the cancellation prompt. */
+  --row-bottom: 37px;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 520;
+  letter-spacing: 0.01em;
+  text-shadow: var(--relief);
+  user-select: none;
+  pointer-events: none;
+}
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-shadow: inherit;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+  pointer-events: none;
+}
+button:focus-visible,
+#activity:focus-visible {
+  outline: 2px solid #5893de;
+  outline-offset: 3px;
+}
+img {
+  display: block;
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+  white-space: nowrap;
+}
+#wave {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 384px;
+  height: 105px;
+}
+.line,
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--row-bottom);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 33px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  text-align: center;
+  white-space: nowrap;
+  animation: rise 0.205s ease-out;
+}
+#hint {
+  bottom: calc(var(--row-bottom) + 53px);
+  min-height: 18px;
+  font-size: 12px;
+  animation-duration: 0.16s;
+}
+#capsule {
+  gap: 13px;
+}
+#activity {
+  position: relative;
+  min-width: 53px;
+}
+/* The clock and "Dictate" share one slot, so the round controls stay still. */
+:lang(en) body[data-mode='dictate']:is([data-motion='live'], [data-motion='stop']) #activity {
+  min-width: 62px;
+}
+#activity[role='button'] {
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  pointer-events: auto;
+  line-height: 32px;
+  min-width: 50px;
+}
+[data-motion='idle'] #capsule {
+  gap: 18px;
+}
+[data-motion='live'] #capsule {
+  animation: arrive 0.215s ease-out;
+}
+[data-motion='stop'] #capsule {
+  animation: release 0.2s ease-in-out both;
+}
+[data-motion='stop'] #stop,
+[data-motion='stop'] .target {
+  opacity: 1;
+}
+
+.round {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+}
+.round > span:where(:not(#openLabel)) {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background-color: rgba(var(--shine), 0.042);
+  border: 0.55px solid rgba(var(--shine), 0.235);
+  box-shadow:
+    inset 0 0.85px 1.35px -0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 3px rgba(var(--shine), 0.035),
+    0 0.85px 2.8px rgba(7, 18, 52, 0.083);
+  transition:
+    background-color 0.19s,
+    border-color 0.19s,
+    box-shadow 0.2s,
+    transform 0.17s;
+}
+.round img {
+  height: 16.5px;
+  width: 16.5px;
+  filter: var(--filter) drop-shadow(0 0.5px 0.85px rgba(var(--cast), 0.65))
+    drop-shadow(0 0 2px rgba(var(--cast), 0.31));
+  opacity: 0.94;
+}
+.round.primary > span:where(:not(#openLabel)) {
+  background-color: rgba(var(--shine), 0.075);
+  border-color: rgba(var(--shine), 0.37);
+  box-shadow:
+    inset 0 1.1px 1.5px -0.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1.3px 3px rgba(var(--shine), 0.1),
+    0 0.5px 3px rgba(10, 20, 52, 0.09),
+    0 0 4px rgba(var(--shine), 0.07);
+}
+.round.primary img {
+  width: 16.5px;
+  height: 16.5px;
+  opacity: 1;
+}
+.round:hover span,
+.round:focus-visible span {
+  background-color: rgba(var(--shine), 0.165);
+  border-color: rgba(var(--shine), 0.58);
+  transform: scale(1.07);
+}
+.round:active span {
+  transform: scale(0.92);
+}
+
+:is([data-motion='live'], [data-motion='stop']) #prompt {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 570;
+  letter-spacing: 0.07em;
+  padding-left: 0.07em;
+}
+[data-mode='ask'] #prompt {
+  animation: appear 0.32s cubic-bezier(0.19, 0.84, 0.22, 1);
+}
+#selection {
+  position: absolute;
+  bottom: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 450;
+  letter-spacing: 0.02em;
+  animation: fade 0.25s 0.48s both;
+}
+body:has(#hint:not([hidden])) #selection {
+  visibility: hidden;
+}
+#elapsed,
+#remaining,
+#undoCount {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.028em;
+}
+#elapsed {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 510;
+  animation: rise 0.26s ease-out;
+}
+#remaining {
+  position: absolute;
+  font-size: 13px;
+}
+[data-mode='dictate'] #remaining {
+  position: static;
+  min-width: 53px;
+}
+[data-mode='dictate'] #capsule:has(#remaining:not([hidden])) #activity {
+  display: none;
+}
+:is([data-mode='ask'], [data-mode='translate']) #remaining {
+  bottom: 35px;
+  font-size: 12px;
+}
+body:has(#remaining:not([hidden])) #selection {
+  display: none;
+}
+body:has(#remaining:not([hidden])) #hint {
+  bottom: calc(var(--row-bottom) + 64px);
+}
+
+#translation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: calc(100vw - 112px);
+  animation: slide 0.3s cubic-bezier(0.15, 0.86, 0.27, 1) both;
+}
+#translation small {
+  font-size: 11.5px;
+  font-weight: 440;
+  opacity: 0.83;
+  flex: none;
+}
+.target {
+  font-size: 15px;
+  line-height: 27px;
+  min-width: 30px;
+  font-weight: 590;
+}
+.target span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 3px;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--shine), 0.57);
+  text-decoration-thickness: 0.8px;
+  text-underline-offset: 4px;
+  animation: rise 0.26s ease-out;
+}
+.target:hover span {
+  text-decoration-color: currentColor;
+}
+[data-bilingual='true'] .target {
+  font-size: 13.5px;
+}
+
+#progress {
+  opacity: 0.89;
+  font-size: 12px;
+  line-height: 32px;
+  min-width: 60px;
+  min-height: 33px;
+}
+#capsule:has(#progress:not([hidden])) #cancel {
+  position: absolute;
+  left: -39px;
+  top: 0;
+}
+#capsule:has(#progress:not([hidden])) #cancel span {
+  width: 19px;
+  height: 19px;
+}
+#capsule:has(#progress:not([hidden])) #cancel img {
+  width: 14px;
+  height: 14px;
+}
+:is([data-motion='gather'], [data-motion='transcribe']) #capsule {
+  bottom: 11.5px;
+  animation: fade 0.205s ease-out;
+}
+[data-motion='refine'] #capsule {
+  animation: rise 0.205s ease-out;
+}
+#guideRows {
+  display: grid;
+  gap: 3px;
+  width: 166px;
+  padding: 0 3px;
+  font-weight: 510;
+  font-size: 13px;
+}
+#guideRows button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 26px;
+  animation: rise 0.25s ease-out both;
+}
+#guideRows button:nth-child(2) {
+  animation-delay: 0.035s;
+}
+#guideRows button:nth-child(3) {
+  animation-delay: 0.07s;
+}
+#guideRows kbd {
+  font:
+    500 12px/20px -apple-system,
+    'PingFang SC',
+    sans-serif;
+  opacity: 0.82;
+}
+#guideRows button:hover kbd {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#feedback {
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.text-button,
+#openLabel {
+  font-weight: 620;
+  line-height: 30px;
+  text-underline-offset: 3.5px;
+  text-decoration: underline;
+  text-decoration-thickness: 0.65px;
+}
+.text-button:hover,
+#openLabel:hover {
+  opacity: 0.74;
+}
+#undoCount {
+  font-size: 11px;
+  opacity: 0.79;
+  width: 18px;
+  text-align: left;
+}
+[data-surface='copied'] #feedbackAction {
+  text-decoration: none;
+}
+[data-surface='error'] #hint {
+  bottom: 77px;
+  font-size: 13px;
+  line-height: 1.5;
+  width: 316px;
+  white-space: pre-wrap;
+  max-height: 78px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  user-select: text;
+}
+[data-surface='error'] #stop {
+  width: auto;
+  font-size: 13px;
+}
+#answer {
+  width: 320px;
+  max-height: 208px;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: left;
+}
+#answer header {
+  display: flex;
+  align-items: center;
+  height: 33px;
+  gap: 12px;
+  flex: none;
+}
+#answerTitle {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+}
+#dismissAnswer {
+  margin-right: -6px;
+}
+#copyAnswer {
+  font-size: 12px;
+}
+#answerText,
+#answerError {
+  margin: 3px 0 4px;
+  user-select: text;
+  pointer-events: auto;
+  cursor: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.54;
+  animation: rise 0.31s ease-out;
+}
+#answerError {
+  font-size: 12px;
+  max-height: 4.62em;
+  flex-shrink: 0;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+}
+@keyframes release {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.68;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0.32;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0.55;
+    letter-spacing: 0.19em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

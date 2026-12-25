@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:"
+    />
+    <title>Whisper</title>
+    <link rel="stylesheet" href="recorder.css" />
+  </head>
+  <body>
+    <canvas id="wave" width="768" height="210" aria-hidden="true" hidden></canvas>
+    <div id="hint" role="status" hidden></div>
+    <section id="shortcutGuide" class="line" aria-labelledby="guideTitle" hidden>
+      <strong id="guideTitle" class="sr-only"></strong>
+      <div id="guideRows"></div>
+    </section>
+    <section id="answer" class="line" aria-labelledby="answerTitle" hidden>
+      <header>
+        <strong id="answerTitle"></strong>
+        <button id="copyAnswer" class="text-button" aria-live="polite">复制</button>
+        <button id="dismissAnswer" class="round" aria-label="关闭回答">
+          <span><img src="../resources/icons/x-mark.svg" alt="" draggable="false" /></span>
+        </button>
+      </header>
+      <div id="answerError" role="alert" hidden></div>
+      <div id="answerText" dir="auto" tabindex="0"></div>
+    </section>
+    <div id="feedback" class="line" hidden>
+      <button id="dismissFeedback" class="round" aria-label="关闭提示">
+        <span><img src="../resources/icons/x-mark.svg" alt="" draggable="false" /></span>
+      </button>
+      <span id="feedbackReason"></span>
+      <button id="feedbackAction" class="text-button" aria-live="polite">
+        <span id="feedbackLabel"></span>
+      </button>
+      <small id="undoCount" aria-hidden="true" hidden></small>
+    </div>
+    <div class="line" id="capsule" hidden>
+      <button id="cancel" class="round" aria-label="取消录音">
+        <span><img src="../resources/icons/x-mark.svg" alt="" draggable="false" /></span>
+      </button>
+      <div id="activity" role="button" tabindex="0" aria-label="打开 Whisper">
+        <div id="prompt"></div>
+        <small id="selection" hidden></small>
+        <span id="elapsed" hidden>0:00</span>
+      </div>
+      <span id="remaining" hidden></span>
+      <div id="translation" hidden>
+        <small>译为</small>
+        <button id="language" class="target" aria-haspopup="menu"><span id="languageLabel"></span></button>
+        <small id="join" hidden>和</small>
+        <button id="secondaryLanguage" class="target" aria-haspopup="menu" hidden>
+          <span id="secondaryLabel"></span>
+        </button>
+      </div>
+      <span id="progress" aria-hidden="true" hidden></span>
+      <button id="stop" class="round primary" aria-label="完成录音">
+        <span id="finish"
+          ><img id="finishIcon" src="../resources/icons/check.svg" alt="" draggable="false"
+        /></span>
+        <span id="openLabel" hidden></span>
+      </button>
+    </div>
+    <span id="status" class="sr-only" role="status" aria-live="polite">准备就绪</span>
+    <script src="recorder.js" type="module"></script>
+  </body>
+</html>

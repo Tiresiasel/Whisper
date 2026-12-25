@@ -1,0 +1,61 @@
+#historyDock,
+#historyTools {
+  display: flex;
+  align-items: center;
+}
+#historyDock {
+  flex: none;
+  gap: 4px;
+  padding: 7px 15px 7px 21px;
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+#historyDock button {
+  padding-inline: 9px;
+  font-size: 13px;
+}
+#historyDock button:last-child {
+  margin-left: auto;
+}
+#historyDock .ico, #historyTools .ico {
+  width: 16px;
+  height: 16px;
+}
+#historyTools {
+  justify-content: flex-end;
+}
+#historyStatus, #quickStatus {
+  flex: none;
+  min-width: 0;
+}
+#historyStatus #quickStatus {
+  margin: 0 32px;
+}
+#quickStatus > section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--tint);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#quickStatus p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  max-height: min(16vh, 132px);
+  margin-right: auto;
+}
+#quickStatus section + section:not([hidden]) {
+  margin-top: 4px;
+}
+#shortcutHint {
+  color: var(--muted);
+  font-size: 12px;
+}
+#copyResult, #resumeSetup {
+  color: var(--blue);
+}

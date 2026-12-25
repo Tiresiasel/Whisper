@@ -1,0 +1,3 @@
+Whisper - Silver Flow in Tide colors
+Broad folded W with the original low crest and curled left edge, in ice blue, lavender and warm white on pure black (#000000).
+WhisperDesk.png is the full-resolution source. WhisperDesk.icns contains the ten standard macOS icon sizes.

@@ -1,0 +1,175 @@
+button.provider-button,
+.setup-row button.provider-button {
+  background: var(--tint);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 510;
+  gap: 5px;
+  min-height: 29px;
+  padding: 5px 8px 5px 10px;
+}
+.provider-button .ico,
+.provider-route .ico,
+.provider-options .ico {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+button.provider-button:hover,
+button.provider-route:hover,
+#providerBody .provider-options button:not(:disabled):not(.danger):hover {
+  color: var(--blue);
+}
+.provider-button[aria-expanded=true] .ico,
+.provider-route[aria-expanded=true] .ico {
+  transform: rotate(90deg);
+}
+#modal.provider-overview {
+  padding: 25px 30px 26px;
+  width: min(610px, 92vw);
+}
+.provider-overview .modal-head h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+#providerBody h4 {
+  margin: 24px 0 4px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.provider-method,
+.provider-symbol,
+.provider-info small,
+.provider-route span,
+.provider-options button span,
+.provider-note,
+.provider-vendor,
+.provider-saved,
+.provider-saved span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.provider-method {
+  gap: 14px;
+  padding: 17px 0;
+}
+.provider-method + .provider-method,
+.provider-options + .provider-method,
+.provider-route + .provider-route {
+  border-top: 1px solid var(--line);
+}
+.provider-symbol {
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 11%, transparent);
+}
+.provider-symbol .ico {
+  width: 20px;
+  height: 20px;
+}
+.provider-info {
+  flex: 1;
+  min-width: 0;
+}
+.provider-info h3 {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 580;
+}
+.provider-info p,
+.provider-note,
+#keyOptions .muted {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+.provider-info small {
+  margin-top: 6px;
+  color: var(--blue);
+}
+.provider-info small .ico,
+.provider-note .ico {
+  width: 14px;
+  height: 14px;
+}
+#providerBody .provider-route,
+#providerBody .provider-options button {
+  width: 100%;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-inline: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 490;
+}
+#providerBody .provider-route:hover {
+  background: transparent;
+}
+.provider-route span,
+.provider-options span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.provider-route:hover span {
+  color: inherit;
+}
+#providerBody .provider-options {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+#providerBody .provider-options button {
+  min-height: 35px;
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+#providerBody .provider-options button:disabled:has(.i-check),
+.provider-options button:disabled .i-check,
+.provider-options button:disabled:has(.i-check) span {
+  color: var(--blue);
+  opacity: 1;
+}
+.provider-note {
+  margin-top: 18px;
+  gap: 8px;
+}
+.provider-vendor {
+  justify-content: space-between;
+  font-weight: 500;
+}
+.provider-vendor select {
+  font-size: 13px;
+}
+#keyOptions .muted {
+  margin: 12px 0 16px;
+}
+#keyOptions input {
+  width: 100%;
+}
+.provider-saved span {
+  color: var(--blue);
+  margin-right: auto;
+}
+.provider-saved button,
+.provider-key footer button {
+  font-size: 13px;
+  padding-inline: 10px;
+}
+.provider-key #getKey {
+  color: var(--muted);
+  padding-left: 0;
+}
+#setupDialog .step-0 .setup-row > div {
+  min-width: 0;
+}

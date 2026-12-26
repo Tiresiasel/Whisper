@@ -6,49 +6,81 @@
 
 [简体中文](README.md) · English
 
-**Still have OpenAI API credits left this month? Why pay for another dictation subscription?**
-
-<br>
 
 If you like typing by voice with Typeless or Wispr Flow, give Whisper a try. Bring your own OpenAI API key and start talking.
 
-Enable the Fn shortcuts, then tap `Fn` and think out loud. Change your mind mid-sentence? Just correct yourself. Tap again and the cleaned-up text appears at your cursor.
+**[Download Whisper 0.18.1 for Apple silicon](https://github.com/Ownhelm/Whisper/releases/download/v0.18.1/Whisper-0.18.1-macOS-arm64.zip)** · [Setup](#get-started) · [Privacy](#you-control-what-you-share)
 
-> **You say** “Um, tomorrow at two… actually, three. Let’s go over the new homepage. I’ll, I’ll drop the link in the group chat in a bit.”
->
-> **You get** Let’s go over the new homepage tomorrow at 3 pm. I’ll drop the link in the group chat in a bit.
+<img src="docs/media/en0.gif" width="100%" alt="From speech to text">
 
-Use `Fn + Left Shift` to translate into one or two languages. Press `Fn + Space` to ask a question, or select text first and say “Replace tomorrow with Friday.”
+*Illustrations use Whisper’s recording animation with sample speech and output.*
 
-## Whisper learns how you write
+<table>
+<tr><td width="58%"><img src="docs/media/en1.gif" width="100%" alt="Think out loud"></td><td><h3>Think out loud</h3>After enabling <kbd>Fn</kbd>, tap once to start and again to finish. With text editing on, Whisper removes fillers and repeated words.</td></tr>
+<tr><td><h3>Edit by voice</h3>Select a sentence, press <kbd>Fn</kbd> + <kbd>Space</kbd> and say “Change tomorrow to Friday.” The selection updates in place.</td><td width="58%"><img src="docs/media/en2.gif" width="100%" alt="Edit by voice"></td></tr>
+<tr><td width="58%"><img src="docs/media/en3.gif" width="100%" alt="Speak Chinese, write English"></td><td><h3>Speak Chinese, write English</h3>Choose English as the target language. Press <kbd>Fn</kbd> + <kbd>Left Shift</kbd> and say “明天下午三点见。” The translation appears at your cursor.</td></tr>
+<tr><td><h3>A different voice for each app</h3>Save separate styles for Messages and Mail. The same invitation becomes a quick chat message or a polite email.</td><td width="58%"><img src="docs/media/en4.gif" width="100%" alt="A different voice for each app"></td></tr>
+</table>
 
-**Corrections carry over.** If you keep changing “Get Hub” to “GitHub” and save those corrections in History, Whisper can learn the spelling on your Mac. It can also learn how you space Chinese and English text and what punctuation you use at the end of chat messages. It remembers familiar names and terms, too.
+## Get started
 
-## A different voice for each app
+[Download the app](https://github.com/Ownhelm/Whisper/releases/download/v0.18.1/Whisper-0.18.1-macOS-arm64.zip). Unzip the archive and drag `Whisper.app` to Applications. This build is ad hoc signed and has not been notarized by Apple. macOS may block it on first launch.
 
-“Let’s go over the new homepage” works well in a group chat. In an email, you might prefer “Would you be available to review the new homepage tomorrow at 3 pm? I’ll share the link in the group chat shortly.” Whisper remembers the style you choose for each app and switches with you.
+**Speech transcription requires an OpenAI API key.** Connect OpenAI during setup and allow microphone and Accessibility access. Enable `Fn` or use the default shortcut, `Control + Option + Space`. Place your cursor in a text field to begin.
+
+### Connect your AI services
+
+**Text processing** can use the OpenAI API or your existing ChatGPT subscription. Sign in with ChatGPT for editing, translation and answers. Whisper also supports your own DeepSeek or Google Gemini API key for text. You can turn off text editing to stay closer to what you said.
+
+<p align="center"><img src="docs/media/en-api.png" width="620" alt="Providers"></p>
+
+### Fn shortcuts
+
+| Action | Shortcut | How it works |
+| :--- | :--- | :--- |
+| Dictate | <kbd>Fn</kbd> | Tap again to insert the text at your cursor. |
+| Translate | <kbd>Fn</kbd> + <kbd>Left Shift</kbd> | Speak once and get one or two translations. |
+| Ask or edit | <kbd>Fn</kbd> + <kbd>Space</kbd> | Ask a question, or select text and say “Replace tomorrow with Friday.” |
+
+## Make Whisper yours
 
 **Can’t describe your style? Pick it by reading a few examples.** Open Writing style to compare three versions of the same sample. Select “Try another” for a fresh take. When one feels close, choose “Refine this style” and try “Keep it short and a little less formal.” Save it just for that app when it sounds right.
 
-## Give names and terms some context
+<img src="docs/media/en-style.png" width="100%" alt="Compare three writing styles for Mail">
+
+**Corrections carry over.** If you keep changing “Get Hub” to “GitHub” and save those corrections in History, Whisper can learn the spelling on your Mac. It can also learn how you space Chinese and English text and what punctuation you use at the end of chat messages. It remembers familiar names and terms, too.
 
 **Use the current window.** If “Lisa Green” appears in a supported window and you say “Send the link to Lisa,” Whisper can check the spelling on your Mac. Turn on “Screen context” and give the app permission. No screenshots are taken.
 
 **Pick up where you left off.** With “Use dictation history” enabled, Whisper searches the past hour of dictation on your Mac for clues that help the text model resolve ambiguous words. Enable “Learn from edits” and “Local edit history” as well to include spelling corrections made directly in authorized apps.
 
+<details>
+<summary>View Dictionary and Writing & Learning settings</summary>
+
+<img src="docs/media/en-dictionary.png" width="333" alt="Dictionary">
+
+<img src="docs/media/en-context.png" width="100%" alt="Writing and learning">
+
+</details>
+
 ## You control what you share
 
 **Your privacy deserves respect.** Your dictionary, the original text from your windows and full edit records stay on your Mac. When you use an online feature, Whisper sends the relevant provider only what that feature needs.
 
-Whisper sends audio to OpenAI for transcription. In streaming mode, this happens as you speak. For text editing, your chosen provider receives the current transcript and relevant task settings. You can delete local history at any time.
+**Transcription** sends audio to OpenAI. In streaming mode, audio is sent as you speak.
 
-Whisper includes the relevant writing instructions when editing text. Generating or refining a style sends built-in examples and your preferences to the text provider. Only if you enable “Use dictation history” can editing requests include up to two relevant dictation excerpts and three spelling correction pairs.
+**Text editing** sends the current transcript, task settings and applicable writing instructions to your chosen text provider. When you generate or refine a style, the provider receives built-in samples and your preferences.
 
-## Get started
+**Dictation history** is optional. Only when you enable “Use dictation history” can Whisper include up to two relevant excerpts and three spelling correction pairs in an editing request. You can delete local history at any time.
 
-[Download Whisper 0.18.1 for Apple silicon](https://github.com/Tiresiasel/Whisper/releases/download/v0.18.1/Whisper-0.18.1-macOS-arm64.zip). Unzip the archive and drag `Whisper.app` to Applications. This build is ad hoc signed and has not been notarized by Apple. macOS may block it on first launch.
+## FAQ
 
-### Build from source
+**Can I dictate without Fn?** Yes. Use the default shortcut, `Control + Option + Space`.
+
+**Is signing in with ChatGPT enough?** Transcription still requires an OpenAI API key. A ChatGPT subscription can handle editing, translation and answers.
+
+<details>
+<summary>Build from source</summary>
 
 On a Mac with Node.js 22.12 or later and Xcode Command Line Tools installed, run these commands from the project directory. Open `Whisper.app` at the path printed when the build finishes.
 
@@ -57,11 +89,11 @@ npm ci
 npm run build
 ```
 
-### First launch
+</details>
 
-**Speech transcription requires an OpenAI API key.** Connect OpenAI during setup and allow microphone and Accessibility access. Enable `Fn` or use the default shortcut, `Control + Option + Space`. Place your cursor in a text field to begin.
+## Support Whisper
 
-**Text processing** can use the OpenAI API or your existing ChatGPT subscription. Sign in with ChatGPT for editing, translation and answers. Whisper also supports your own DeepSeek or Google Gemini API key for text. You can turn off text editing to stay closer to what you said.
+If Whisper saved you a subscription fee, why not send a few tokens my way?
 
 ## License
 
